@@ -48,17 +48,16 @@ nav {
 }
 
 nav a.router-link-exact-active {
-  color: hsla(160, 100%, 37%, 1);
+  color: var(--color-text-active-nav);
 }
 
 nav a:hover {
-  background-color: hsla(160, 100%, 37%, 0.2);
-  color: white;
+  background-color: var(--color-background);
+  color: var(--color-text);
 }
 
 nav a {
   display: inline-block;
   padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
 }
 </style>
