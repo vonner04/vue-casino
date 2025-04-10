@@ -1,10 +1,12 @@
 /* color variables for theme */
 :root {
   --color-background: black;
+  --color-secondary-background: #210826;
   --color-background-nav-hover: #00bd7e33;
   --color-text: white;
+  --color-text-link: #00bd7e;
   --color-text-active-nav: #00bd7e;
+  --color-text-logo-hover: #00bd7e;
   --color-text-logo: #ffd500;
   --color-button: #ffd500;
-  --color-text-logo-hover: #00bd7e;
 }

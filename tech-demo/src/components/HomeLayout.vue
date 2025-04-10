@@ -1,14 +1,12 @@
 <script setup>
-import Logo from './Logo.vue'
+import Logo from '@/components/Logo.vue'
+import HeroBanner from '@/components/home/HeroBanner.vue'
 </script>
 
 <template>
   <div class="container-hero">
-    <Logo />
-    <p>
-      Feeling Lucky? Step into Lucky Fortune and test your fate in our thrilling games. Spin, bet,
-      win!
-    </p>
+    <Logo class="logo" />
+    <HeroBanner />
   </div>
   <div class="greetings">
     <h3>
@@ -22,13 +20,22 @@ import Logo from './Logo.vue'
 <style scoped>
 .container-hero {
   display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
+  background: linear-gradient(
+    to bottom,
+    var(--color-background),
+    var(--color-secondary-background)
+  );
+  padding-bottom: 2rem;
+}
+
+.logo {
+  margin-bottom: 2rem;
+  align-self: center;
 }
 
 a {
-  color: hsl(160, 100%, 37%);
+  color: var(--color-text-link);
 }
 
 h3 {
