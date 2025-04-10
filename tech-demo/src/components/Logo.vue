@@ -18,6 +18,7 @@
   font-size: clamp(3rem, 10vw, 5rem); /* scales based on screen width */
   font-weight: 500;
   white-space: nowrap;
+  opacity: 0.5;
 }
 .title-home-small {
   font-size: clamp(1.5rem, 5vw, 2.4rem); /* responsive and smaller than LUCKY */

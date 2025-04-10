@@ -15,8 +15,8 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  padding: 0;
+  margin: 2rem;
 }
 
 nav {
