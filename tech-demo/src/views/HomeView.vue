@@ -1,9 +1,9 @@
 <script setup>
-import Home from '@/components/Home.vue'
+import HomeLayout from '@/components/HomeLayout.vue'
 </script>
 
 <template>
   <main>
-    <Home />
+    <HomeLayout />
   </main>
 </template>

@@ -1,5 +1,4 @@
-<script></script>
-
+<script setup></script>
 <template>
   <h1>Plinko</h1>
 </template>
