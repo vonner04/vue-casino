@@ -20,7 +20,7 @@
   white-space: nowrap;
 }
 .title-home-small {
-  font-size: clamp(1rem, 5vw, 2.4rem); /* responsive and smaller than LUCKY */
+  font-size: clamp(1.5rem, 5vw, 2.4rem); /* responsive and smaller than LUCKY */
   width: fit-content;
   height: 30%;
   background-color: var(--color-background);
