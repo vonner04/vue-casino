@@ -1,14 +1,15 @@
 <script setup>
-defineProps({
-  msg: {
-    type: String,
-    required: true,
-  },
-})
+import Logo from './Logo.vue'
 </script>
 
 <template>
-  <img src="../assets/logo-background.svg" alt="Lucky Fortune" class="logo-background" />
+  <div class="container-hero">
+    <Logo />
+    <p>
+      Feeling Lucky? Step into Lucky Fortune and test your fate in our thrilling games. Spin, bet,
+      win!
+    </p>
+  </div>
   <div class="greetings">
     <h3>
       Welcome
@@ -19,14 +20,11 @@ defineProps({
 </template>
 
 <style scoped>
-.logo-background {
-  position: absolute;
-  object-fit: cover;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 40%;
+.container-hero {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
 }
 
 a {
@@ -37,7 +35,6 @@ h3 {
   font-size: 1.2rem;
 }
 
-.greetings h1,
 .greetings h3 {
   text-align: center;
 }

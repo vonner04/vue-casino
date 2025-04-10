@@ -1,0 +1,39 @@
+<template>
+  <div class="title-container">
+    <p class="title-home-big">L U C K Y</p>
+    <p class="title-home-small">F O R T U N E</p>
+  </div>
+</template>
+
+<style scoped>
+.title-container {
+  display: inline-block;
+  position: relative;
+  text-align: center;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.title-home-big {
+  color: var(--color-text-logo);
+  font-size: 5rem;
+  font-weight: 500;
+}
+.title-home-small {
+  font-size: 2.2rem;
+  width: fit-content;
+  height: 30%;
+  background-color: var(--color-background);
+  color: var(--color-text-logo);
+  /*Position word center of lucky*/
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /*Letters all in one line */
+  white-space: nowrap;
+  /* Center content inside background-box */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+</style>
