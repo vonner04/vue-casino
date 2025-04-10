@@ -1,6 +1,4 @@
 <script setup>
-import bgImage from '../assets/logo-background.svg'
-
 defineProps({
   msg: {
     type: String,
@@ -12,9 +10,8 @@ defineProps({
 <template>
   <img src="../assets/logo-background.svg" alt="Lucky Fortune" class="logo-background" />
   <div class="greetings">
-    <h1 class="green">{{ msg }}</h1>
     <h3>
-      You’ve successfully created a project with
+      Welcome
       <a href="https://vite.dev/" target="_blank" rel="noopener">Vite</a> +
       <a href="https://vuejs.org/" target="_blank" rel="noopener">Vue 3</a>.
     </h3>
@@ -22,11 +19,14 @@ defineProps({
 </template>
 
 <style scoped>
-h1 {
-  font-weight: 500;
-  font-size: 2.6rem;
-  position: relative;
-  top: -10px;
+.logo-background {
+  position: absolute;
+  object-fit: cover;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 40%;
 }
 
 a {

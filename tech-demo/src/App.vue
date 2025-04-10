@@ -6,6 +6,7 @@ import { RouterLink, RouterView } from 'vue-router'
   <div class="wrapper">
     <header>
       <nav>
+        <p class="nav-logo">LF</p>
         <RouterLink to="/">Home</RouterLink>
         <RouterLink to="/plinko">Plinko</RouterLink>
       </nav>
@@ -19,8 +20,10 @@ import { RouterLink, RouterView } from 'vue-router'
 </template>
 
 <style scoped>
-.logo {
-  overflow: hidden;
+.nav-logo {
+  color: var(--color-text);
+  padding-left: 5%;
+  padding-right: 5%;
 }
 
 .wrapper {
