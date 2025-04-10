@@ -15,11 +15,12 @@
 
 .title-home-big {
   color: var(--color-text-logo);
-  font-size: 5rem;
+  font-size: clamp(3rem, 10vw, 5rem); /* scales based on screen width */
   font-weight: 500;
+  white-space: nowrap;
 }
 .title-home-small {
-  font-size: 2.2rem;
+  font-size: clamp(1rem, 5vw, 2.4rem); /* responsive and smaller than LUCKY */
   width: fit-content;
   height: 30%;
   background-color: var(--color-background);
