@@ -1,25 +1,31 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, onMounted } from 'vue'
 import gamblerOne from '@/assets/gambler-1.jpg'
 import gamblerTwo from '@/assets/gambler-2.jpg'
 import gamblerThree from '@/assets/gambler-3.jpg'
 const images = [gamblerTwo, gamblerOne, gamblerThree]
 
-//Track the center image
-const currentImage = ref(1)
+//Track the center image to apply CSS classes based on position
+const centerImage = ref(1)
 
-//Get Carousel Classes based on currentImage
+//Apply the appropriate class to each image
 const getClass = (index) => {
-  if (index === currentImage.value) {
-    return 'carousel-item center'
-  }
-  if (index === currentImage.value - 1) {
-    return 'carousel-item left'
-  }
-  if (index === currentImage.value + 1) {
-    return 'carousel-item right'
-  }
+  const total = images.length
+  const left = (centerImage.value - 1 + total) % total
+  const right = (centerImage.value + 1) % total
+
+  console.log(left, centerImage.value, right)
+
+  if (index === centerImage.value) return 'carousel-item center'
+  if (index === left) return 'carousel-item left'
+  if (index === right) return 'carousel-item right'
 }
+
+onMounted(() => {
+  setInterval(() => {
+    centerImage.value = (centerImage.value + 1) % images.length
+  }, 5000)
+})
 </script>
 
 <template>
