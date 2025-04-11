@@ -5,7 +5,7 @@
     <p class="nav-logo">LF</p>
     <nav>
       <RouterLink to="/">Home</RouterLink>
-      <RouterLink to="/plinko">Plinko</RouterLink>
+      <RouterLink to="/games">Games</RouterLink>
     </nav>
   </header>
 </template>

@@ -1,14 +1,18 @@
 <script setup>
-import BannerCarousel from './BannerCarousel.vue'
+import BannerCarousel from '@/components/home/BannerCarousel.vue'
+import Button from '@/components/home/ButtonPlay.vue'
 </script>
 
 <template>
   <div class="container-slideshow">
     <div class="container-text-hero">
       <h1 class="text-hero-main">Feeling Lucky?</h1>
-      <p class="text-hero-sub">
-        Step into Lucky Fortune and test your fate in our thrilling games. Spin, bet, win!
-      </p>
+      <div class="container-text-hero-subsection">
+        <p class="text-hero-sub">
+          Step into Lucky Fortune and test your fate in our thrilling games. Spin, bet, win!
+        </p>
+        <Button />
+      </div>
     </div>
     <BannerCarousel />
   </div>
@@ -21,13 +25,22 @@ import BannerCarousel from './BannerCarousel.vue'
 }
 
 .container-text-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   margin-top: 2rem;
   margin-bottom: 2rem;
+  margin-left: 4rem;
+  margin-right: 4rem;
 }
 
-.text-hero-main,
-.text-hero-sub {
-  margin-left: 2rem;
+.container-text-hero-subsection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3rem;
 }
 
 .text-hero-main {

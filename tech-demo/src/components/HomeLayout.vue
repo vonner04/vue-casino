@@ -19,6 +19,7 @@ import HeroBanner from '@/components/home/HeroBanner.vue'
 
 <style scoped>
 .container-hero {
+  height: 100%;
   display: flex;
   flex-direction: column;
   background: linear-gradient(
