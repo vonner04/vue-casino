@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import gamblerOne from '@/assets/gambler-1.jpg'
 import gamblerTwo from '@/assets/gambler-2.jpg'
 import gamblerThree from '@/assets/gambler-3.jpg'
@@ -8,18 +8,18 @@ const images = [gamblerTwo, gamblerOne, gamblerThree]
 //Track the center image to apply CSS classes based on position
 const centerImage = ref(1)
 
-//Apply the appropriate class to each image
-const getClass = (index) => {
+const getCarouselImages = computed(() => {
   const total = images.length
   const left = (centerImage.value - 1 + total) % total
+  const center = centerImage.value
   const right = (centerImage.value + 1) % total
 
-  console.log(left, centerImage.value, right)
-
-  if (index === centerImage.value) return 'carousel-item center'
-  if (index === left) return 'carousel-item left'
-  if (index === right) return 'carousel-item right'
-}
+  return [
+    { src: images[left], class: 'carousel-item left' },
+    { src: images[center], class: 'carousel-item center' },
+    { src: images[right], class: 'carousel-item right' },
+  ]
+})
 
 onMounted(() => {
   setInterval(() => {
@@ -32,7 +32,12 @@ onMounted(() => {
   <div class="carousel">
     <div class="carousel-track">
       <div class="carousel-track">
-        <img v-for="(img, index) in images" :key="index" :src="img" :class="getClass(index)" />
+        <img
+          v-for="(item, index) in getCarouselImages"
+          :key="index"
+          :src="item.src"
+          :class="item.class"
+        />
       </div>
     </div>
   </div>
@@ -59,8 +64,8 @@ img {
 
 .carousel-item {
   transition:
-    transform 0.5s ease,
-    opacity 0.5s ease;
+    transform 1s ease-in-out,
+    opacity 1s ease-in-out;
   opacity: 0.6;
 }
 
