@@ -1,6 +1,7 @@
 <script setup></script>
 <template>
-  <h1>Plinko</h1>
+  <!-- TODO: Replace with game layout -->
+  <h1>Games</h1>
 </template>
 
 <style scoped></style>

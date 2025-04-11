@@ -80,7 +80,7 @@ onUnmounted(() => {
 
 <template>
   <div class="carousel">
-    <button @click="prevImage"><</button>
+    <button @click="prevImage">|</button>
     <div class="carousel-track" ref="trackRef">
       <img
         v-for="(img, index) in images"
@@ -90,7 +90,7 @@ onUnmounted(() => {
         alt="carousel"
       />
     </div>
-    <button @click="nextImage">></button>
+    <button @click="nextImage">|</button>
   </div>
 </template>
 
@@ -118,7 +118,7 @@ button {
   all: unset;
   height: 100%;
   cursor: pointer;
-  font-size: 2rem;
+  font-size: 10rem;
   color: var(--color-text-logo);
   z-index: 999;
   user-select: none;
@@ -166,7 +166,7 @@ button:hover {
   z-index: 1;
 }
 
-@media (max-width: 932px) {
+@media (max-width: 1366x) {
   img {
     width: 100%;
     height: auto;
