@@ -27,6 +27,7 @@ import HeroBanner from '@/components/home/HeroBanner.vue'
     var(--color-secondary-background)
   );
   padding-bottom: 2rem;
+  overflow: hidden;
 }
 
 .logo {

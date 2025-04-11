@@ -30,13 +30,21 @@ import BannerCarousel from './BannerCarousel.vue'
   margin-left: 2rem;
 }
 
+.text-hero-main {
+  font-size: clamp(2.5rem, 10vw, 4rem);
+}
+
+.text-hero-sub {
+  font-size: clamp(1.25rem, 5vw, 1rem);
+}
+
 h1 {
   color: var(--color-text-link);
   font-size: 2.6rem;
   white-space: nowrap;
 }
 
-@media (max-width: 930px) {
+@media (max-width: 1366px) {
   .container-slideshow {
     display: flex;
     flex-direction: column;
