@@ -1,5 +1,4 @@
 <script setup>
-import { ref } from 'vue'
 import { useCarouselStore } from '@/stores/carousel'
 import { useAutoCarousel } from '@/composables/useAutoCarousel'
 import { useCarouselClass } from '@/composables/useCarouselClass'

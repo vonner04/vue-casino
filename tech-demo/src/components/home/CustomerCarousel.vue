@@ -6,6 +6,11 @@ import { useAutoCarousel } from '@/composables/useAutoCarousel'
 import { useCarouselClass } from '@/composables/useCarouselClass'
 
 const carousel = useCarouselStore()
+
+/* trackRef refers to div with class "carousel-track" and is a replacement
+ * for document.querySelector() which doesn't work as it returns a null
+ * value when mounting the component after navigating to other pages via
+ * Vue Router*/
 const trackRef = ref(null)
 
 const { getClass } = useCarouselClass(carousel)
