@@ -59,6 +59,7 @@ button {
   color: var(--color-text-logo);
   z-index: 999;
   user-select: none;
+  display: block;
 }
 
 button:hover {
@@ -107,18 +108,17 @@ button:hover {
   display: none;
 }
 
-@media (max-width: 1366x) {
+@media (max-width: 1366px) {
   img {
-    width: 100%;
+    width: 90%;
     height: auto;
     border-radius: 2rem;
-    overflow: hidden;
   }
 
   button {
     opacity: 0;
     pointer-events: none;
-    cursor: not-allowed;
+    display: none;
   }
 
   .carousel-track {
