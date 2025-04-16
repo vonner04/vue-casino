@@ -1,7 +1,7 @@
 <template>
   <div class="wip-container">
-    <h1 class="title">🎮 Games Coming Soon</h1>
-    <p class="subtitle">Hang tight while we build something fun</p>
+    <h1 class="title">Games Coming Soon!</h1>
+    <p class="subtitle">Hang tight and view our happy customers while we build something fun</p>
     <div class="dots-loader"><span></span><span></span><span></span></div>
   </div>
 </template>
@@ -15,7 +15,7 @@
   height: 80vh;
   padding: 2rem;
   text-align: center;
-  background: var(--color-background, black);
+  background: transparent;
   color: var(--color-text, white);
 }
 

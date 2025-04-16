@@ -4,7 +4,7 @@
  * position (center, left, or right) in the carousel.
  * 
 
- * NNOTE:
+ * NOTE:
  * The returned string must be used as-is, as it is a concatenation of the
  * following CSS classes: 'carousel-item', and one of 'center', 'left', or
  * 'right'. This is to ensure that the correct CSS styles are applied to the

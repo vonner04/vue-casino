@@ -10,7 +10,7 @@ const trackRef = ref(null)
 
 const { getClass } = useCarouselClass(carousel)
 
-// Composables
+// Composables section
 useSwipe(trackRef, carousel.nextImage, carousel.prevImage)
 useAutoCarousel(carousel.nextImage, 10000)
 </script>
