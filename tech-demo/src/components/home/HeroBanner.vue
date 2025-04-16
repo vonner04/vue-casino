@@ -1,5 +1,5 @@
 <script setup>
-import BannerCarousel from '@/components/home/BannerCarousel.vue'
+import Customers from '@/components/home/CustomerCarousel.vue'
 import Button from '@/components/home/ButtonPlay.vue'
 </script>
 
@@ -14,7 +14,7 @@ import Button from '@/components/home/ButtonPlay.vue'
         <Button />
       </div>
     </div>
-    <BannerCarousel />
+    <Customers />
   </div>
 </template>
 

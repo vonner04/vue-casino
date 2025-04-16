@@ -1,7 +1,8 @@
-<script setup></script>
+<script setup>
+import GamesWIP from '@/components/games/GamesWIP.vue'
+</script>
 <template>
-  <!-- TODO: Replace with game layout -->
-  <h1>Games</h1>
+  <GamesWIP />
 </template>
 
 <style scoped></style>
