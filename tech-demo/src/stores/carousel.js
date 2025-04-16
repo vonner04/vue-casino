@@ -2,11 +2,12 @@ import { defineStore } from 'pinia'
 import gamblerOne from '@/assets/gambler-1.jpg'
 import gamblerTwo from '@/assets/gambler-2.jpg'
 import gamblerThree from '@/assets/gambler-3.jpg'
+import gamblerFour from '@/assets/gambler-4.jpg'
 
 export const useCarouselStore = defineStore('carousel', {
   state: () => ({
     centerImage: 0,
-    images: [gamblerOne, gamblerTwo, gamblerThree],
+    images: [gamblerOne, gamblerTwo, gamblerThree, gamblerFour],
   }),
   getters: {
     leftImage(state) {
@@ -23,8 +24,6 @@ export const useCarouselStore = defineStore('carousel', {
     prevImage() {
       this.centerImage = (this.centerImage - 1 + this.images.length) % this.images.length
     },
-    setImage(index) {
-      this.centerImage = index
-    },
+    setImage(index) {},
   },
 })

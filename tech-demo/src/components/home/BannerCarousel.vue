@@ -1,37 +1,20 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import gamblerOne from '@/assets/gambler-1.jpg'
-import gamblerTwo from '@/assets/gambler-2.jpg'
-import gamblerThree from '@/assets/gambler-3.jpg'
+import { useCarouselStore } from '@/stores/carousel'
 
-const images = [gamblerOne, gamblerTwo, gamblerThree]
+const carousel = useCarouselStore()
 const trackRef = ref(null)
-const centerImage = ref(0)
 
-// Assign classes based on current centerImage
 const getClass = (index) => {
-  const total = images.length
-  const left = (centerImage.value - 1 + total) % total
-  const right = (centerImage.value + 1) % total
-
-  if (index === centerImage.value) return 'carousel-item center'
-  if (index === left) return 'carousel-item left'
-  if (index === right) return 'carousel-item right'
+  if (index === carousel.centerImage) return 'carousel-item center'
+  if (index === carousel.leftImage) return 'carousel-item left'
+  if (index === carousel.rightImage) return 'carousel-item right'
+  return 'carousel-item hidden'
 }
 
-// Methods to change centerImage
-const nextImage = () => {
-  centerImage.value = (centerImage.value + 1) % images.length
-}
-
-const prevImage = () => {
-  centerImage.value = (centerImage.value - 1 + images.length) % images.length
-  console.log('click')
-}
-
-//Functions to enable swipe rotating of images
 let touchStartX = 0
 let touchEndX = 0
+
 const handleTouchStart = (e) => {
   touchStartX = e.changedTouches[0].clientX
 }
@@ -42,30 +25,25 @@ const handleTouchEnd = (e) => {
 }
 
 const handleSwipe = () => {
-  const threshiold = 50 //minimum distance to trigger swipe
+  const threshold = 50
   const deltaX = touchEndX - touchStartX
-  console.log('deltaX: ' + deltaX)
-  if (Math.abs(deltaX) > threshiold) {
+  if (Math.abs(deltaX) > threshold) {
     if (deltaX < 0) {
-      nextImage()
+      carousel.nextImage()
     } else {
-      prevImage()
+      carousel.prevImage()
     }
   }
 }
 
 let intervalId
 onMounted(() => {
-  //Enable swipe
   if (trackRef.value) {
     trackRef.value.addEventListener('touchstart', handleTouchStart)
     trackRef.value.addEventListener('touchend', handleTouchEnd)
-    console.log(trackRef.value)
   }
-
-  // Auto-clockwise-rotate for 10s
   intervalId = setInterval(() => {
-    centerImage.value = (centerImage.value + 1) % images.length
+    carousel.nextImage()
   }, 10000)
 })
 
@@ -80,17 +58,17 @@ onUnmounted(() => {
 
 <template>
   <div class="carousel">
-    <button @click="prevImage">|</button>
+    <button @click="carousel.prevImage">|</button>
     <div class="carousel-track" ref="trackRef">
       <img
-        v-for="(img, index) in images"
+        v-for="(img, index) in carousel.images"
         :key="index"
         :src="img"
         :class="getClass(index)"
         alt="carousel"
       />
     </div>
-    <button @click="nextImage">|</button>
+    <button @click="carousel.nextImage">|</button>
   </div>
 </template>
 
@@ -164,6 +142,10 @@ button:hover {
 .carousel-item.left {
   transform: translateX(-30%) rotateY(-20deg) scale(0.9);
   z-index: 1;
+}
+
+.carousel-item.hidden {
+  display: none;
 }
 
 @media (max-width: 1366x) {
