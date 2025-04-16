@@ -10,7 +10,7 @@ import HeroBanner from '@/components/home/HeroBanner.vue'
   </div>
   <div class="greetings">
     <h3>
-      Welcome
+      This app was made with
       <a href="https://vite.dev/" target="_blank" rel="noopener">Vite</a> +
       <a href="https://vuejs.org/" target="_blank" rel="noopener">Vue 3</a>.
     </h3>
@@ -19,7 +19,7 @@ import HeroBanner from '@/components/home/HeroBanner.vue'
 
 <style scoped>
 .container-hero {
-  height: 100%;
+  height: 92%;
   display: flex;
   flex-direction: column;
   background: linear-gradient(
@@ -27,7 +27,6 @@ import HeroBanner from '@/components/home/HeroBanner.vue'
     var(--color-background),
     var(--color-secondary-background)
   );
-  padding-bottom: 2rem;
   overflow: hidden;
 }
 
@@ -42,9 +41,24 @@ a {
 
 h3 {
   font-size: 1.2rem;
+  margin: 0;
 }
 
-.greetings h3 {
-  text-align: center;
+.greetings {
+  justify-self: center;
+  align-self: center;
+  margin-top: 1.2rem;
+}
+
+@media (max-width: 1366px) {
+  .container-hero {
+    height: 100%;
+  }
+
+  .greetings {
+    margin-top: 0;
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+  }
 }
 </style>
