@@ -1,5 +1,10 @@
 @import './base.css';
 
+/*main css is required to remove black-space when zooming out of the page*/
+main {
+  flex: 1; /*can use either flex: 1 or height 100%*/
+}
+
 html,
 body {
   width: 100%;
