@@ -1,6 +1,6 @@
 <script setup>
 import CustomersView from '@/components/home/CustomerCarousel.vue'
-import Button from '@/components/home/ButtonPlay.vue'
+import PlayPrompt from '@/components/home/ButtonPlay.vue'
 </script>
 
 <template>
@@ -11,7 +11,7 @@ import Button from '@/components/home/ButtonPlay.vue'
         <p class="text-hero-sub">
           Step into Lucky Fortune and test your fate in our thrilling games. Spin, bet, win!
         </p>
-        <Button />
+        <PlayPrompt />
       </div>
     </div>
     <CustomersView />

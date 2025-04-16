@@ -5,7 +5,6 @@ import { useAutoCarousel } from '@/composables/useAutoCarousel'
 import { useCarouselClass } from '@/composables/useCarouselClass'
 
 const carousel = useCarouselStore()
-const trackRef = ref(null)
 
 const { getClass } = useCarouselClass(carousel)
 
@@ -41,24 +40,8 @@ img {
   justify-content: center;
   align-items: center;
   position: relative;
-  overflow: hidden;
   user-select: none;
-  border: 2px none var(--color-text-logo);
   opacity: 0.2;
-}
-
-button {
-  all: unset;
-  height: 100%;
-  cursor: pointer;
-  font-size: 10rem;
-  color: var(--color-text-logo);
-  z-index: 999;
-  user-select: none;
-}
-
-button:hover {
-  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .carousel-track {
@@ -80,19 +63,19 @@ button:hover {
   opacity: 0.4;
 }
 
-/* Middle image - looks closest */
+/* Middle image*/
 .carousel-item.center {
   opacity: 1;
   z-index: 2;
 }
 
-/* Right image - push back with  clockwise rotate */
+/* Right image  */
 .carousel-item.right {
   transform: translateX(30%) rotateY(-20deg);
   z-index: 1;
 }
 
-/* Right image - push back with clockwise rotate */
+/* Left image */
 .carousel-item.left {
   transform: translateX(-30%) rotateY(-20deg);
   z-index: 1;
@@ -105,7 +88,6 @@ button:hover {
 @media (max-width: 1366px) {
   .carousel-track {
     flex-direction: column;
-    height: 600px; /* optional: reduce height */
   }
 
   .carousel-item.left {

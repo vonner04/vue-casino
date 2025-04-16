@@ -46,9 +46,7 @@ img {
   justify-content: center;
   align-items: center;
   position: relative;
-  overflow: hidden;
   user-select: none;
-  border: 2px none var(--color-text-logo);
 }
 
 button {
@@ -98,7 +96,7 @@ button:hover {
   z-index: 1;
 }
 
-/* Right image - push back with clockwise rotate */
+/* Left image - push back with clockwise rotate */
 .carousel-item.left {
   transform: translateX(-30%) rotateY(-20deg) scale(0.9);
   z-index: 1;
