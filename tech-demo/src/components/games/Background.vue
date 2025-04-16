@@ -15,7 +15,7 @@ useAutoCarousel(carousel.nextImage, 10000)
 
 <template>
   <div class="carousel">
-    <div class="carousel-track" ref="trackRef">
+    <div class="carousel-track">
       <img
         v-for="(img, index) in carousel.images"
         :key="index"
@@ -100,5 +100,25 @@ button:hover {
 
 .carousel-item.hidden {
   display: none;
+}
+
+@media (max-width: 1366px) {
+  .carousel-track {
+    flex-direction: column;
+    height: 600px; /* optional: reduce height */
+  }
+
+  .carousel-item.left {
+    transform: translateY(-30%) rotateX(-20deg);
+  }
+
+  .carousel-item.right {
+    transform: translateY(30%) rotateX(-20deg);
+  }
+
+  img {
+    width: auto;
+    height: 70%;
+  }
 }
 </style>
