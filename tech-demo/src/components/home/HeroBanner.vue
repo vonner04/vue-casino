@@ -57,6 +57,7 @@ h1 {
   white-space: nowrap;
 }
 
+/** Elements are stacked vertically and centered horizontally for smaller screens */
 @media (max-width: 1366px) {
   .container-slideshow {
     display: flex;

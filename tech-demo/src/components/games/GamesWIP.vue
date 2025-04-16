@@ -54,6 +54,7 @@
   animation-delay: 0.4s;
 }
 
+/* define bounce animation */
 @keyframes bounce {
   0%,
   80%,

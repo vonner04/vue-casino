@@ -13,9 +13,10 @@ const carousel = useCarouselStore()
  * Vue Router*/
 const trackRef = ref(null)
 
-const { getClass } = useCarouselClass(carousel)
-
-// Composables section
+/**
+ * Composables section
+ */
+const { getClass } = useCarouselClass(carousel) //returns a function that takes an image index and returns a CSS class name for styling the carousel
 useSwipe(trackRef, carousel.nextImage, carousel.prevImage)
 useAutoCarousel(carousel.nextImage, 10000)
 </script>
@@ -111,6 +112,7 @@ button:hover {
   display: none;
 }
 
+/* Removes buttons on smaller screens and reduces image size */
 @media (max-width: 1366px) {
   img {
     width: 90%;

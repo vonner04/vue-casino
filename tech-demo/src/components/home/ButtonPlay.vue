@@ -43,6 +43,7 @@ p {
   color: var(--color-text-logo-hover);
 }
 
+/** Elements are stacked vertically and centered horizontally for smaller screens */
 @media (max-width: 1366px) {
   .container-button-play {
     align-self: center;

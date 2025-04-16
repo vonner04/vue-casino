@@ -5,9 +5,10 @@ import { useCarouselClass } from '@/composables/useCarouselClass'
 
 const carousel = useCarouselStore()
 
-const { getClass } = useCarouselClass(carousel)
-
-// Composables section
+/**
+ * Composables section
+ */
+const { getClass } = useCarouselClass(carousel) //returns a function that takes an image index and returns a CSS class name for styling the carousel.
 useAutoCarousel(carousel.nextImage, 10000)
 </script>
 
@@ -68,13 +69,11 @@ img {
   z-index: 2;
 }
 
-/* Right image  */
 .carousel-item.right {
   transform: translateX(30%) rotateY(-20deg);
   z-index: 1;
 }
 
-/* Left image */
 .carousel-item.left {
   transform: translateX(-30%) rotateY(-20deg);
   z-index: 1;
@@ -84,6 +83,7 @@ img {
   display: none;
 }
 
+/** Converts the carousel from horizontal to vertical on smaller screens. */
 @media (max-width: 1366px) {
   .carousel-track {
     flex-direction: column;
