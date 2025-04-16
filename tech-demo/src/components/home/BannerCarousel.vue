@@ -1,59 +1,18 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref } from 'vue'
 import { useCarouselStore } from '@/stores/carousel'
+import { useSwipe } from '@/composables/useSwipe'
+import { useAutoCarousel } from '@/composables/useAutoCarousel'
+import { useCarouselClass } from '@/composables/useCarouselClass'
 
 const carousel = useCarouselStore()
 const trackRef = ref(null)
 
-const getClass = (index) => {
-  if (index === carousel.centerImage) return 'carousel-item center'
-  if (index === carousel.leftImage) return 'carousel-item left'
-  if (index === carousel.rightImage) return 'carousel-item right'
-  return 'carousel-item hidden'
-}
+const { getClass } = useCarouselClass(carousel)
 
-let touchStartX = 0
-let touchEndX = 0
-
-const handleTouchStart = (e) => {
-  touchStartX = e.changedTouches[0].clientX
-}
-
-const handleTouchEnd = (e) => {
-  touchEndX = e.changedTouches[0].clientX
-  handleSwipe()
-}
-
-const handleSwipe = () => {
-  const threshold = 50
-  const deltaX = touchEndX - touchStartX
-  if (Math.abs(deltaX) > threshold) {
-    if (deltaX < 0) {
-      carousel.nextImage()
-    } else {
-      carousel.prevImage()
-    }
-  }
-}
-
-let intervalId
-onMounted(() => {
-  if (trackRef.value) {
-    trackRef.value.addEventListener('touchstart', handleTouchStart)
-    trackRef.value.addEventListener('touchend', handleTouchEnd)
-  }
-  intervalId = setInterval(() => {
-    carousel.nextImage()
-  }, 10000)
-})
-
-onUnmounted(() => {
-  if (trackRef.value) {
-    trackRef.value.removeEventListener('touchstart', handleTouchStart)
-    trackRef.value.removeEventListener('touchend', handleTouchEnd)
-  }
-  clearInterval(intervalId)
-})
+// Composables
+useSwipe(trackRef, carousel.nextImage, carousel.prevImage)
+useAutoCarousel(carousel.nextImage, 10000)
 </script>
 
 <template>
