@@ -34,7 +34,19 @@ This means you describe what the UI should look like based on the current state,
 
 #### Example from Codebase:
 
-See [`CustomerCarousel.vue`](https://github.com/UOA-CS732-S1-2025/cs732-assignment-vonner04/blob/main/tech-demo/src/components/home/CustomerCarousel.vue#L24-L38) for the carousel implementation.
+We can see a demonstration of Vue's Declarative feature from Line 24 to 38 in [`CustomerCarousel.vue`](https://github.com/UOA-CS732-S1-2025/cs732-assignment-vonner04/blob/main/tech-demo/src/components/home/CustomerCarousel.vue#L24-L38).
+
+```vue
+<template>
+	<div class="carousel">
+		<button @click="carousel.prevImage">|</button>
+		<div class="carousel-track" ref="trackRef">
+			<img v-for="(img, index) in carousel.images" :key="index" :src="img" :class="getClass(index)" alt="carousel" />
+		</div>
+		<button @click="carousel.nextImage">|</button>
+	</div>
+</template>
+```
 
 ### 2) Reactivity
 
