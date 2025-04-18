@@ -30,20 +30,24 @@ The application should now be running locally. Visit the URL provided in your te
 
 ### 1) Declarative
 
-- [Description of Declarative concept]
-- [insert examples from codebase]
+This means you describe what the UI should look like based on the current state, and Vue takes care of updating the DOM as that state changes.
+
+#### Example from Codebase:
+
+See [`CustomerCarousel.vue`](https://github.com/UOA-CS732-S1-2025/cs732-assignment-vonner04/blob/main/tech-demo/src/components/home/CustomerCarousel.vue#L24-L38) for the carousel implementation.
 
 ### 2) Reactivity
 
-- [Description of Reactivity concept]
+Vue tracks changes in your application's state and updates the DOM automatically.
+
 - [insert examples from codebase]
 
-## Tooling & Application Structure
+## Tooling & Application Structure:
 
 To get started with creating your own Vue project, ensure that you have [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) installed
 website
 
-### Project Scaffolding via Vite
+### Project Scaffolding via Vite:
 
 ```sh
 npm create vue@latest
@@ -53,35 +57,54 @@ npm install
 npm run dev
 ```
 
-### Application Structure
+This codebase selected: JSX Support, Router, Pinia and Prettier.
 
-- [show initial applicaiton structure after npm create vue@latest]
-- [show application structure of final codebase]
-- highlight the differences and their purpose.
+### Syntax Highlighting:
 
-### Single File Component
+Most modern IDEs and editors support Vue syntax highlighting — either natively or via a plugin.
 
-- describe the idea of single file component
-- provide concrete example linking to a file in codebase.
+In VS Code, however, syntax highlighting for .vue files requires installing an extension like Volar.
 
-## State Management
+- insert gif in action
 
-- [brief description on existing State management libraries and the need for such libraries]
+### Built-in Development Tools:
 
-### [Pinia](https://pinia.vuejs.org/introduction.html)
+#### Component Inspector: [image here]
+
+Highlights the actual part of the DOM being rendered and tells you which component is responsible for it. It’s a powerful way to find exactly where to make changes in your code.
+
+- insert gif in action
+
+#### Component Navigator [image here]
+
+It lets you inspect and navigate your component tree in a hierarchical way. You can click through components and see their props, state, and structure — super helpful for debugging or understanding the app layout.
+
+- insert gif in action
+
+## Vue Router:
+
+### Initial Setup
+
+- Creating the Router instance
+- Registering Vue Router to the App
+
+### RouterView
+
+### RouterLink
+
+    - function + purpose
+    - renders `<a>` under the hood
+    - active styling
+    - custom styling
+
+### Use Cases
+
+## Pinia (State Management)
+
+### Initial Setup
 
 - Getting Started
-- Concepts?
 
-## Routing
+### Use Cases
 
-Vue has an official, separate [routing library](https://router.vuejs.org/guide/) developed and maintained by the Vue core team.
-
-### Vue Router:
-
-1. Creating the Router Instance
-
-- routes: path and component
-- createRouter(): history and routes
-- createWebHistory():
-<p>[Highlight where in the codebase this occurs]</p>
+## React Counterparts
