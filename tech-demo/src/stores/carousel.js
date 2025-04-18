@@ -27,6 +27,7 @@ export const useCarouselStore = defineStore('carousel', {
     leftImage(state) {
       return (state.centerImage - 1 + state.images.length) % state.images.length
     },
+
     /*************  ✨ Windsurf Command ⭐  *************/
     /**
      * Returns the index of the image to the right of the currently centered image
@@ -47,7 +48,6 @@ export const useCarouselStore = defineStore('carousel', {
      * Updates the `centerImage` index to point to the next image; right, i.e, clockwise; in the `images` array.
      * Wraps around to the first image if the current image is the last in the array.
      */
-
     nextImage() {
       this.centerImage = (this.centerImage + 1) % this.images.length
     },

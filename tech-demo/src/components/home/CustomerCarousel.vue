@@ -22,7 +22,7 @@ useAutoCarousel(carousel.nextImage, 10000)
 </script>
 
 <template>
-  <div class="carousel">
+  <div class="carousel-container">
     <button @click="carousel.prevImage">|</button>
     <div class="carousel-track" ref="trackRef">
       <img
@@ -44,7 +44,7 @@ img {
   border-radius: 3rem;
 }
 
-.carousel {
+.carousel-container {
   width: 100%;
   height: 100%;
   max-width: 100%;
